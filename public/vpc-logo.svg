@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 72" role="img" aria-labelledby="title">
+  <title id="title">AWS Virtual Private Cloud</title>
+  <rect width="220" height="72" rx="10" fill="#fff"/>
+  <g fill="none" stroke="#527FFF" stroke-width="3">
+    <path d="M25 23h32v27H25z" stroke-dasharray="4 3"/>
+    <path d="M34 32h14v10H34z"/>
+    <path d="M41 27v5m0 10v4m-7-9h-5m19 0h5"/>
+  </g>
+  <text x="76" y="31" fill="#232F3E" font-family="Arial,sans-serif" font-size="18" font-weight="700">aws</text>
+  <path d="M77 36c9 5 18 5 26 0" fill="none" stroke="#FF9900" stroke-linecap="round" stroke-width="2"/>
+  <text x="76" y="56" fill="#527FFF" font-family="Arial,sans-serif" font-size="12" font-weight="700">VIRTUAL PRIVATE CLOUD</text>
+</svg>

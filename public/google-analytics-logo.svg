@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 72" role="img" aria-labelledby="title">
+  <title id="title">Google Analytics</title>
+  <rect width="220" height="72" rx="10" fill="#fff"/>
+  <path d="M25 51V36a6 6 0 0 1 12 0v15a6 6 0 0 1-12 0Zm17 0V22a6 6 0 0 1 12 0v29a6 6 0 0 1-12 0Zm17 0V12a6 6 0 0 1 12 0v39a6 6 0 0 1-12 0Z" fill="#F9AB00"/>
+  <circle cx="31" cy="21" r="6" fill="#E37400"/>
+  <text x="82" y="33" fill="#5F6368" font-family="Arial,sans-serif" font-size="17">Google</text>
+  <text x="82" y="54" fill="#5F6368" font-family="Arial,sans-serif" font-size="17">Analytics</text>
+</svg>
