@@ -5,53 +5,31 @@
 
 @theme {
   --font-sans: "Inter", "Poppins", sans-serif;
-  --color-brand: #38BDF8;
-  --color-brand-dark: #0EA5E9;
-  --color-brand-light: #BAE6FD;
-  --color-dark-bg: #0f172a;
-  --color-light-bg: #f8fafc;
-  --shadow-smooth: 0 4px 20px rgba(0, 0, 0, 0.08);
+  --color-brand: #c54432;
+  --color-brand-dark: #a83426;
+  --color-brand-light: #f18a77;
+  --shadow-smooth: 0 12px 60px rgba(29, 20, 16, 0.08);
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
 }
 
 body {
   margin: 0;
-  background: #fff;
-  color: #111827;
+  background: #f7f5f2;
+  color: #171413;
+  font-family: var(--font-sans);
   transition: background-color 300ms, color 300ms;
+  -webkit-font-smoothing: antialiased;
 }
 
 .dark body {
-  background: #111827;
-  color: #f3f4f6;
+  background: #0b0b0c;
+  color: #f5f1ed;
 }
 
-.section-padding {
-  padding: 3rem 1rem;
-}
-
-@media (min-width: 640px) {
-  .section-padding {
-    padding: 4rem 1.5rem;
-  }
-}
-
-@media (min-width: 1024px) {
-  .section-padding {
-    padding: 5rem 2rem;
-  }
-}
-
-.reveal {
-  opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 700ms ease, transform 700ms ease;
-}
-
-.reveal.is-visible {
-  opacity: 1;
-  transform: translateY(0);
+::selection {
+  background: rgb(197 68 50 / 25%);
 }
