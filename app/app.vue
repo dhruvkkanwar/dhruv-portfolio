@@ -254,7 +254,10 @@
                 <label for="message" class="mb-2 block text-xs font-medium text-stone-600 dark:text-stone-300">What’s on your mind?</label>
                 <textarea id="message" v-model="formData.message" name="message" required rows="4" class="w-full resize-none rounded-lg border border-stone-300 bg-transparent px-4 py-3 text-sm outline-none transition placeholder:text-stone-400 focus:border-[#c54432] focus:ring-2 focus:ring-[#c54432]/10 dark:border-white/15 dark:focus:border-[#ed735e]" />
               </div>
-              <button type="submit" class="flex w-full items-center justify-center gap-2 rounded-lg bg-[#c54432] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#a83426]">Send message <span aria-hidden="true">↗</span></button>
+              <p v-if="formStatus" role="status" aria-live="polite" class="text-sm text-stone-600 dark:text-stone-300">{{ formStatus }}</p>
+              <button type="submit" :disabled="isSubmitting" class="flex w-full items-center justify-center gap-2 rounded-lg bg-[#c54432] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#a83426] disabled:cursor-not-allowed disabled:opacity-60">
+                {{ isSubmitting ? 'Sending…' : 'Send message' }} <span v-if="!isSubmitting" aria-hidden="true">↗</span>
+              </button>
             </div>
           </form>
         </div>
@@ -278,6 +281,8 @@ const darkMode = ref(true)
 const scrolled = ref(false)
 const currentYear = new Date().getFullYear()
 const formData = reactive({ name: '', email: '', message: '' })
+const isSubmitting = ref(false)
+const formStatus = ref('')
 
 function toggleTheme() {
   darkMode.value = !darkMode.value
@@ -289,12 +294,26 @@ function scrollTo(href: string) {
   document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' })
 }
 
-function handleSubmit() {
-  console.log('Form submitted:', { ...formData })
-  window.alert("Thank you for your message! I'll get back to you soon.")
-  formData.name = ''
-  formData.email = ''
-  formData.message = ''
+async function handleSubmit() {
+  if (isSubmitting.value) return
+
+  isSubmitting.value = true
+  formStatus.value = ''
+
+  try {
+    await $fetch('/api/contact', {
+      method: 'POST',
+      body: { ...formData }
+    })
+    formStatus.value = "Thanks for your message! I'll get back to you soon."
+    formData.name = ''
+    formData.email = ''
+    formData.message = ''
+  } catch {
+    formStatus.value = 'Your message could not be sent. Please try again later.'
+  } finally {
+    isSubmitting.value = false
+  }
 }
 
 let handleScroll: (() => void) | undefined

@@ -38,6 +38,10 @@ yarn dev
 bun run dev
 ```
 
+## Contact Form Email
+
+Copy `.env.example` to `.env` and set the SMTP host, port, username, password, sender address, and contact recipient. The SMTP password is read only by the server; do not expose it through `runtimeConfig.public` or commit `.env`. The contact form sends the message to the configured recipient and an acknowledgement to the sender.
+
 ## Production
 
 Build the application for production:

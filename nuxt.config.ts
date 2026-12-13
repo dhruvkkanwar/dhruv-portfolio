@@ -4,6 +4,19 @@ export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
   css: ['~/assets/css/main.css'],
+  runtimeConfig: {
+    smtpHost: '',
+    smtpPort: 465,
+    smtpUser: '',
+    smtpPassword: '',
+    smtpFromEmail: '',
+    contactEmail: ''
+  },
+  nitro: {
+    serverAssets: [
+      { baseName: 'templates', dir: './templates' }
+    ]
+  },
   app: {
     head: {
       title: 'Dhruv Kanwar | Portfolio',
