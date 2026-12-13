@@ -22,12 +22,12 @@ export default defineNuxtConfig({
       title: 'Dhruv Kanwar | Portfolio',
       htmlAttrs: { lang: 'en' },
       meta: [
-        { name: 'description', content: 'Portfolio of Dhruv Kanwar — Cloud & AI Engineer passionate about building intelligent and scalable systems.' },
+        { name: 'description', content: 'Dhruv Kanwar builds business websites, booking systems and custom web applications for small businesses.' },
         { name: 'author', content: 'Dhruv Kanwar' },
         { name: 'theme-color', content: '#38BDF8' },
         { property: 'og:title', content: 'Dhruv Kanwar | Portfolio' },
-        { property: 'og:description', content: 'Explore projects, experience, and work by Dhruv Kanwar — Cloud & AI Engineer.' },
-        { property: 'og:image', content: '/Dhruv-Profile-Picture.jpg' },
+        { property: 'og:description', content: 'Business websites, booking systems and custom web applications for small businesses.' },
+        { property: 'og:image', content: 'https://dhruvkkanwar.vercel.app/Dhruv-Profile-Picture.jpg' },
         { property: 'og:type', content: 'website' }
       ],
       link: [
