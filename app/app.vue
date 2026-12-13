@@ -46,7 +46,7 @@
               <span class="h-1.5 w-1.5 rounded-full bg-emerald-500" />
               {{ portfolioData.availability }}
             </div>
-            <p class="mb-4 text-xs font-medium uppercase tracking-[0.3em] text-stone-500 dark:text-stone-400">Python · Cloud · Applied AI</p>
+            <p class="mb-4 text-xs font-medium uppercase tracking-[0.3em] text-stone-500 dark:text-stone-400">Websites · Booking systems · Dashboards</p>
             <h1 class="max-w-3xl text-5xl font-semibold leading-[0.98] tracking-[-0.06em] sm:text-6xl md:text-7xl xl:text-[5.5rem]">
               Building
               <span class="text-[#c54432] dark:text-[#ed735e]">smarter</span><br>
@@ -59,8 +59,8 @@
               <button class="rounded-full bg-[#c54432] px-6 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-[#a83426]" @click="scrollTo('#projects')">
                 Explore my work <span aria-hidden="true" class="ml-1">↘</span>
               </button>
-              <button class="rounded-full border border-stone-300 px-6 py-3 text-sm font-semibold transition hover:border-[#c54432] hover:text-[#c54432] dark:border-white/20 dark:hover:border-[#f17a65] dark:hover:text-[#f17a65]" @click="scrollTo('#experience')">
-                View experience <span aria-hidden="true" class="ml-1">↘</span>
+              <button class="rounded-full border border-stone-300 px-6 py-3 text-sm font-semibold transition hover:border-[#c54432] hover:text-[#c54432] dark:border-white/20 dark:hover:border-[#f17a65] dark:hover:text-[#f17a65]" @click="scrollTo('#services')">
+                See services <span aria-hidden="true" class="ml-1">↘</span>
               </button>
             </div>
             <div class="mt-12 flex items-center gap-5">
@@ -124,6 +124,74 @@
         </div>
       </section>
 
+      <section id="services" class="scroll-mt-24 px-5 py-20 sm:px-8 sm:py-28">
+        <div class="mx-auto max-w-7xl">
+          <div class="mb-12">
+            <p class="mb-3 text-[10px] uppercase tracking-[0.3em] text-[#c54432] dark:text-[#ed735e]">How I can help</p>
+            <h2 class="text-4xl font-medium tracking-[-0.045em] sm:text-5xl">What I build for businesses</h2>
+          </div>
+          <div class="grid gap-5 md:grid-cols-2">
+            <article v-for="service in portfolioData.services" :key="service.title" class="rounded-2xl border border-stone-200 bg-white p-6 dark:border-white/10 dark:bg-[#121213] sm:p-8">
+              <Icon :name="`lucide:${service.icon}`" class="mb-5 h-7 w-7 text-[#c54432] dark:text-[#ed735e]" aria-hidden="true" />
+              <h3 class="mb-3 text-2xl font-semibold tracking-tight">{{ service.title }}</h3>
+              <p class="mb-6 text-sm leading-6 text-stone-600 dark:text-stone-300">{{ service.description }}</p>
+              <ul class="space-y-2">
+                <li v-for="feature in service.features" :key="feature" class="flex gap-3 text-sm text-stone-600 dark:text-stone-300">
+                  <span class="text-[#c54432] dark:text-[#ed735e]" aria-hidden="true">↗</span>{{ feature }}
+                </li>
+              </ul>
+            </article>
+          </div>
+          <h3 class="mb-6 mt-16 text-2xl font-semibold tracking-tight">How we’ll work together</h3>
+          <ol class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <li v-for="item in portfolioData.process" :key="item.step" class="border-t border-stone-300 pt-5 dark:border-white/15">
+              <p class="text-xs font-semibold text-[#c54432] dark:text-[#ed735e]">{{ item.step }}</p>
+              <h4 class="mt-2 font-semibold">{{ item.title }}</h4>
+              <p class="mt-2 text-sm leading-6 text-stone-600 dark:text-stone-300">{{ item.description }}</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section id="projects" class="scroll-mt-24 bg-[#f0ede8] px-5 py-20 dark:bg-[#111112] sm:px-8 sm:py-28">
+        <div class="mx-auto max-w-7xl">
+          <div class="mb-12 flex items-end justify-between gap-5 sm:mb-16">
+            <div>
+              <p class="mb-3 text-[10px] uppercase tracking-[0.3em] text-[#c54432] dark:text-[#ed735e]">Selected work</p>
+              <h2 class="text-4xl font-medium tracking-[-0.045em] sm:text-5xl">Things I’ve built</h2>
+            </div>
+            <span class="hidden text-xs text-stone-500 sm:block">{{ portfolioData.projects.length }} PROJECTS</span>
+          </div>
+          <div class="grid gap-5 md:grid-cols-2">
+            <article
+              v-for="(project, index) in portfolioData.projects"
+              :key="project.title"
+              class="group flex min-h-[300px] flex-col justify-between overflow-hidden rounded-2xl border border-stone-200 bg-[#faf9f7] p-6 transition duration-300 hover:-translate-y-1 hover:border-[#c54432]/40 hover:shadow-xl dark:border-white/10 dark:bg-[#171718] dark:hover:border-[#ed735e]/40 sm:p-8"
+            >
+              <div class="flex items-start justify-between">
+                <span class="text-[10px] uppercase tracking-[0.2em] text-stone-500">0{{ index + 1 }} / PROJECT</span>
+                <a
+                  v-if="project.github"
+                  :href="project.github"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="grid h-10 w-10 place-items-center rounded-full border border-stone-300 text-lg transition hover:border-[#c54432] hover:bg-[#c54432] hover:text-white dark:border-white/15"
+                  :aria-label="`View ${project.title} on GitHub`"
+                >↗</a>
+              </div>
+              <div>
+                <p v-if="project.status" class="mb-2 text-[10px] uppercase tracking-[0.2em] text-[#c54432] dark:text-[#ed735e]">{{ project.status === 'In Progress' ? 'In development' : project.status }}</p>
+                <h3 class="mb-3 text-2xl font-semibold tracking-tight">{{ project.title }}</h3>
+                <p class="mb-6 max-w-xl text-sm leading-6 text-stone-600 dark:text-stone-300">{{ project.description }}</p>
+                <div class="flex flex-wrap gap-2">
+                  <span v-for="tech in project.technologies" :key="tech" class="rounded-full border border-stone-300 px-3 py-1 text-[10px] tracking-wide text-stone-600 dark:border-white/15 dark:text-stone-300">{{ tech }}</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
       <section id="experience" class="scroll-mt-24 px-5 py-20 sm:px-8 sm:py-28">
         <div class="mx-auto max-w-7xl">
           <div class="mb-12 flex flex-col justify-between gap-5 sm:mb-16 sm:flex-row sm:items-end">
@@ -152,40 +220,17 @@
         </div>
       </section>
 
-      <section id="projects" class="scroll-mt-24 bg-[#f0ede8] px-5 py-20 dark:bg-[#111112] sm:px-8 sm:py-28">
+      <section id="tech-stack" class="scroll-mt-24 border-y border-stone-200 bg-[#f0ede8] px-5 py-20 dark:border-white/5 dark:bg-[#111112] sm:px-8 sm:py-28">
         <div class="mx-auto max-w-7xl">
-          <div class="mb-12 flex items-end justify-between gap-5 sm:mb-16">
-            <div>
-              <p class="mb-3 text-[10px] uppercase tracking-[0.3em] text-[#c54432] dark:text-[#ed735e]">Selected work</p>
-              <h2 class="text-4xl font-medium tracking-[-0.045em] sm:text-5xl">Things I’ve built</h2>
-            </div>
-            <span class="hidden text-xs text-stone-500 sm:block">01 — 04 / PROJECTS</span>
+          <div class="mb-12">
+            <p class="mb-3 text-[10px] uppercase tracking-[0.3em] text-[#c54432] dark:text-[#ed735e]">My toolkit</p>
+            <h2 class="text-4xl font-medium tracking-[-0.045em] sm:text-5xl">Technology, thoughtfully used.</h2>
           </div>
-          <div class="grid gap-5 md:grid-cols-2">
-            <article
-              v-for="(project, index) in portfolioData.projects"
-              :key="project.title"
-              class="group flex min-h-[300px] flex-col justify-between overflow-hidden rounded-2xl border border-stone-200 bg-[#faf9f7] p-6 transition duration-300 hover:-translate-y-1 hover:border-[#c54432]/40 hover:shadow-xl dark:border-white/10 dark:bg-[#171718] dark:hover:border-[#ed735e]/40 sm:p-8"
-            >
-              <div class="flex items-start justify-between">
-                <span class="text-[10px] uppercase tracking-[0.2em] text-stone-500">0{{ index + 1 }} / PROJECT</span>
-                <a
-                  v-if="project.github"
-                  :href="project.github"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="grid h-10 w-10 place-items-center rounded-full border border-stone-300 text-lg transition hover:border-[#c54432] hover:bg-[#c54432] hover:text-white dark:border-white/15"
-                  :aria-label="`View ${project.title} on GitHub`"
-                >↗</a>
-              </div>
-              <div>
-                <h3 class="mb-3 text-2xl font-semibold tracking-tight">{{ project.title }}</h3>
-                <p class="mb-6 max-w-xl text-sm leading-6 text-stone-600 dark:text-stone-300">{{ project.description }}</p>
-                <div class="flex flex-wrap gap-2">
-                  <span v-for="tech in project.technologies" :key="tech" class="rounded-full border border-stone-300 px-3 py-1 text-[10px] tracking-wide text-stone-600 dark:border-white/15 dark:text-stone-300">{{ tech }}</span>
-                </div>
-              </div>
-            </article>
+          <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+            <div v-for="tech in portfolioData.technologies" :key="tech.name" class="flex items-center gap-3 rounded-xl border border-stone-200 bg-[#faf9f7] px-4 py-4 dark:border-white/10 dark:bg-[#171718] sm:px-5">
+              <Icon :name="tech.icon" class="h-5 w-5 shrink-0" :style="{ color: tech.color }" aria-hidden="true" />
+              <span class="text-sm font-medium">{{ tech.name }}</span>
+            </div>
           </div>
         </div>
       </section>
@@ -205,21 +250,6 @@
               <p class="mt-2 text-xs text-stone-500 dark:text-stone-400">{{ cert.issuer }} · {{ cert.date }}</p>
               <a :href="cert.link" target="_blank" rel="noopener noreferrer" class="mt-6 text-xs font-semibold text-[#c54432] hover:underline dark:text-[#ed735e]">View credential <span aria-hidden="true">↗</span></a>
             </article>
-          </div>
-        </div>
-      </section>
-
-      <section id="tech-stack" class="scroll-mt-24 border-y border-stone-200 bg-[#f0ede8] px-5 py-20 dark:border-white/5 dark:bg-[#111112] sm:px-8 sm:py-28">
-        <div class="mx-auto max-w-7xl">
-          <div class="mb-12">
-            <p class="mb-3 text-[10px] uppercase tracking-[0.3em] text-[#c54432] dark:text-[#ed735e]">My toolkit</p>
-            <h2 class="text-4xl font-medium tracking-[-0.045em] sm:text-5xl">Technology, thoughtfully used.</h2>
-          </div>
-          <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-            <div v-for="tech in portfolioData.technologies" :key="tech.name" class="flex items-center gap-3 rounded-xl border border-stone-200 bg-[#faf9f7] px-4 py-4 dark:border-white/10 dark:bg-[#171718] sm:px-5">
-              <Icon :name="tech.icon" class="h-5 w-5 shrink-0" :style="{ color: tech.color }" aria-hidden="true" />
-              <span class="text-sm font-medium">{{ tech.name }}</span>
-            </div>
           </div>
         </div>
       </section>

@@ -27,8 +27,8 @@ export const portfolioData = {
   navItems: [
     { name: 'About', href: '#about' },
     { name: 'Services', href: '#services' },
-    { name: 'Experience', href: '#experience' },
     { name: 'Projects', href: '#projects' },
+    { name: 'Experience', href: '#experience' },
     { name: 'Tech Stack', href: '#tech-stack' },
     { name: 'Contact', href: '#contact' }
   ],
@@ -51,7 +51,7 @@ export const portfolioData = {
   ],
 
   stats: [
-    { value: '05', label: 'Projects & prototypes' },
+    { value: '06', label: 'Projects & prototypes' },
     { value: '12+', label: 'Core technologies' },
     { value: '03', label: 'Certifications' }
   ],
@@ -186,6 +186,24 @@ export const portfolioData = {
     },
 
     {
+      title: 'CommerceHub',
+      category: 'E-commerce Application',
+
+      description:
+        'An e-commerce application project focused on product management, customer shopping experiences, and digital commerce workflows.',
+
+      technologies: [
+        'Salesforce',
+        'Apex',
+        'Lightning Web Components',
+        'SOQL'
+      ],
+
+      github: null,
+      liveDemo: null
+    },
+
+    {
       title: 'Intellichat',
       category: 'AI Application',
 
@@ -199,24 +217,6 @@ export const portfolioData = {
         'LangChain',
         'RAG',
         'NLP'
-      ],
-
-      github: null,
-      liveDemo: null
-    },
-
-    {
-      title: 'CommerceHub',
-      category: 'E-commerce Application',
-
-      description:
-        'An e-commerce application project focused on product management, customer shopping experiences, and digital commerce workflows.',
-
-      technologies: [
-        'Salesforce',
-        'Apex',
-        'Lightning Web Components',
-        'SOQL'
       ],
 
       github: null,
