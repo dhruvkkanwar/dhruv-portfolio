@@ -63,6 +63,22 @@
                 See services <span aria-hidden="true" class="ml-1">↘</span>
               </button>
             </div>
+            <div class="mt-5">
+              <p class="mb-3 text-[10px] font-medium uppercase tracking-[0.2em] text-stone-500 dark:text-stone-400">Ask AI about my portfolio</p>
+              <div class="flex flex-wrap gap-2">
+                <a
+                  v-for="assistant in aiAssistants"
+                  :key="assistant.name"
+                  :href="assistant.url"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2 rounded-full border border-stone-300 bg-white/60 px-3.5 py-2 text-xs font-semibold text-stone-700 transition hover:-translate-y-0.5 hover:border-[#c54432] dark:border-white/15 dark:bg-white/5 dark:text-stone-200 dark:hover:border-[#f17a65]"
+                >
+                  <SvgIcons :name="assistant.icon" :size="18" :color="assistant.iconColor" />
+                  {{ assistant.name }}
+                </a>
+              </div>
+            </div>
             <div class="mt-12 flex items-center gap-5">
               <a
                 v-for="link in portfolioData.socialLinks"
@@ -306,6 +322,7 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, reactive, ref } from 'vue'
 import { portfolioData } from './utils/helper'
+import SvgIcons from './components/SvgIcons/SvgIcons.vue'
 
 const darkMode = ref(true)
 const scrolled = ref(false)
@@ -313,6 +330,30 @@ const currentYear = new Date().getFullYear()
 const formData = reactive({ name: '', email: '', message: '' })
 const isSubmitting = ref(false)
 const formStatus = ref('')
+
+const prompt = `I want to learn about Dhruv Kanwar and his portfolio. Use these official resources as your primary reference: https://dhruvkkanwar.vercel.app/llms.txt | https://dhruvkkanwar.vercel.app | https://dhruvkkanwar.vercel.app/#about | https://dhruvkkanwar.vercel.app/#projects | https://dhruvkkanwar.vercel.app/#experience and answer my questions about Dhruv Kanwar, his experience, skills, services, projects, certifications, and how to contact him.`
+const encodedPrompt = encodeURIComponent(prompt)
+
+const aiAssistants = [
+  {
+    name: 'ChatGPT',
+    icon: 'ChatGPT',
+    url: `https://chatgpt.com/?prompt=${encodedPrompt}`,
+    iconColor: '#10A37F'
+  },
+  {
+    name: 'Claude',
+    icon: 'Claude',
+    url: `https://claude.ai/new?q=${encodedPrompt}`,
+    iconColor: '#D97757'
+  },
+  {
+    name: 'Perplexity',
+    icon: 'Perplexity',
+    url: `https://www.perplexity.ai/search?q=${encodedPrompt}`,
+    iconColor: '#1FB8CD'
+  }
+] as const
 
 function toggleTheme() {
   darkMode.value = !darkMode.value

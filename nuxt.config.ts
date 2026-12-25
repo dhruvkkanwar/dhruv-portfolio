@@ -1,6 +1,15 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
-  modules: ['@nuxt/image', '@nuxt/ui'],
+  modules: ['@nuxt/image', '@nuxt/ui', '@nuxtjs/sitemap'],
+  site: {
+    url: 'https://dhruvkkanwar.vercel.app'
+  },
+  sitemap: {
+    defaults: {
+      changefreq: 'monthly',
+      priority: 0.8
+    }
+  },
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
   css: ['~/assets/css/main.css'],
@@ -24,6 +33,7 @@ export default defineNuxtConfig({
       meta: [
         { name: 'description', content: 'Dhruv Kanwar builds business websites, booking systems and custom web applications for small businesses.' },
         { name: 'author', content: 'Dhruv Kanwar' },
+        { name: 'google-site-verification', content: 'gN7qjmt-OvcvyC-GTNHXcfK0kMcYq4vLTTm_x1KC0a4' },
         { name: 'theme-color', content: '#38BDF8' },
         { property: 'og:title', content: 'Dhruv Kanwar | Portfolio' },
         { property: 'og:description', content: 'Business websites, booking systems and custom web applications for small businesses.' },
